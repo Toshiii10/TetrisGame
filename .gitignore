@@ -1,0 +1,7 @@
+.chrome-preview/
+preview.png
+build/
+out/
+*.obj
+*.pdb
+.vs/

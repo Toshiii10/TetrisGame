@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101016">
+  <title>Tetris — After Hours Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./index.html" aria-label="Tetris home"><span class="brand-icon">▦</span> AFTER HOURS <span class="muted">/ ARCADE</span></a><span class="edition">THE CLASSICS, REPLAYED.</span><button id="sound" class="icon-button" aria-pressed="false">Sound off</button></header>
+  <main>
+    <div class="heading"><div><div class="eyebrow">DROP IN. TUNE OUT.</div><h1>TETRIS<span>®</span></h1><p>A little focus. A few falling blocks. One more round.</p></div><div class="mode"><span></span> ENDLESS MODE</div></div>
+    <div class="arcade">
+      <aside class="left-column">
+        <section class="panel hold-panel"><div class="panel-label">HOLD <kbd>C</kbd></div><canvas id="hold" width="160" height="100" aria-label="Held piece"></canvas><p class="hint">Save a piece for later.</p></section>
+        <section class="panel stats"><div class="panel-label">YOUR RUN</div><div class="score-label">SCORE</div><div id="score" class="score">000000</div><div class="stat-row"><span>Level</span><strong id="level">01</strong></div><div class="stat-row"><span>Lines</span><strong id="lines">00</strong></div><div class="progress"><div id="progress"></div></div><p id="level-hint" class="hint">10 lines to the next level</p></section>
+        <section class="best"><span>♜ &nbsp; PERSONAL BEST</span><strong id="best">000000</strong></section>
+      </aside>
+      <section class="board-section" aria-label="Tetris game">
+        <div class="board-top"><span><i id="status-light"></i> <span id="status">READY WHEN YOU ARE</span></span><button id="pause" aria-label="Pause game" title="Pause (P)">Ⅱ</button></div>
+        <div class="board-wrap"><canvas id="board" width="360" height="720" aria-label="Tetris board, ten columns and twenty rows"></canvas><div id="overlay" class="overlay"><div class="overlay-symbol">✦</div><div class="eyebrow">FIND YOUR FLOW</div><h2 id="overlay-title">Make room<br>for a little play.</h2><p id="overlay-copy">Stack blocks. Clear lines.<br>Keep the good things falling.</p><button id="start" class="primary">Let's play <span>↵</span></button><span id="overlay-hint">or press Enter to start</span></div><div id="toast" aria-live="polite"></div></div>
+        <div class="board-bottom"><span><span class="mini-block"></span> 10 × 20 POSSIBILITIES</span><span id="time">00:00</span></div>
+      </section>
+      <aside class="right-column"><section class="panel next-panel"><div class="panel-label">UP NEXT <span>05</span></div><canvas id="next" width="160" height="380" aria-label="Next five pieces"></canvas></section><section class="controls"><div class="panel-label">THE CONTROLS</div><div><span>Move</span><span><kbd>←</kbd> <kbd>→</kbd></span></div><div><span>Rotate</span><span><kbd>↑</kbd> / <kbd>X</kbd></span></div><div><span>Soft drop</span><kbd>↓</kbd></div><div><span>Hard drop</span><kbd>SPACE</kbd></div><div><span>Hold</span><kbd>C</kbd></div><div><span>Pause</span><kbd>P</kbd></div><p class="hint">Z rotates the other way.</p></section></aside>
+    </div>
+    <div class="touch-controls" aria-label="Touch controls"><button data-action="hold">Hold</button><button data-action="left" aria-label="Move left">←</button><button data-action="rotate" aria-label="Rotate">↻</button><button data-action="right" aria-label="Move right">→</button><button data-action="down" aria-label="Soft drop">↓</button><button data-action="drop">Drop</button></div>
+    <footer><span>LESS SCROLLING. MORE FALLING.</span><button id="restart">Restart run <span>↻</span></button><span class="footer-right">BUILT FOR YOUR NEXT BREAK.</span></footer>
+  </main>
+</body>
+</html>
